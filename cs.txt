@@ -1,0 +1,213 @@
+#EX:01
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+# Download essentials
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger_eng')
+nltk.download('punkt_tab')
+
+text = "Natural Language Processing with Python and NLTK is a powerful way to work with human language data."
+
+# Tokenize
+words = word_tokenize(text)
+
+# Remove stopwords
+filtered = [w for w in words if w.lower() not in stopwords.words('english')]
+
+# Stemming & Lemmatization
+stem = [PorterStemmer().stem(w) for w in filtered]
+lemma = [WordNetLemmatizer().lemmatize(w) for w in filtered]
+
+# POS Tagging
+pos = nltk.pos_tag(filtered)
+
+# Output
+print("Words:", words)
+print("Filtered:", filtered)
+print("Stemmed:", stem)
+print("Lemmatized:", lemma)
+print("POS Tags:", pos)
+
+
+
+
+#EX:2
+
+# Step 1: Import Libraries
+import nltk
+from nltk.tokenize import sent_tokenize, word_tokenize
+
+# Download required datasets
+nltk.download('punkt')
+nltk.download('averaged_perceptron_tagger')
+
+# Step 2: Sample Text
+text = "Artificial Intelligence is the future. NLP helps machines understand human language easily!"
+
+# Step 3: Sentence Tokenization
+sentences = sent_tokenize(text)
+print("Sentence Tokenization:\n", sentences)
+
+# Step 4: Word Tokenization
+words = word_tokenize(text)
+print("\nWord Tokenization:\n", words)
+
+# Step 5: Lowercase and Remove Punctuation
+words_lower = [w.lower() for w in words if w.isalpha()]
+print("\nAfter Lowercasing and Punctuation Removal:\n", words_lower)
+
+# Step 6: POS Tagging
+pos_tags = nltk.pos_tag(words_lower)
+print("\nPart of Speech Tagging:\n", pos_tags)
+
+
+
+
+
+
+#EX:03
+
+# Step 1: Import Libraries
+import nltk
+from nltk import word_tokenize, pos_tag, ne_chunk
+from nltk.tree import Tree
+
+# Step 2: Download Required Resources
+nltk.download('punkt')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('maxent_ne_chunker')
+nltk.download('words')
+nltk.download('maxent_ne_chunker_tab') # Added to resolve the LookupError
+
+# Step 3: Sample Text
+sentence = "Dr. Abdul Kalam was born in Rameswaram, Tamil Nadu, in 1931 and later became the President of India."
+
+# Step 4: Tokenization + POS Tagging
+tokens = word_tokenize(sentence)
+pos_tags = pos_tag(tokens)
+print("POS Tags:\n", pos_tags)
+
+# Step 5: Named Entity Recognition (NER)
+ner_tree = ne_chunk(pos_tags)
+print("\nNamed Entities:")
+for subtree in ner_tree:
+    if isinstance(subtree, Tree):
+        print(subtree)
+
+
+
+
+
+
+#EX:04
+
+# Step 1: Import Libraries
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Step 2: Load Dataset
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# Step 3: Split Data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# Step 4: Train KNN Model
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X_train, y_train)
+
+# Step 5: Predict & Evaluate
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+
+
+
+
+
+#EX:05
+
+# Step 1: Import Libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Step 2: Sample Dataset
+data = {
+    'text': ['I love programming', 'Buy cheap meds now', 'Python is great',
+             'This is spam', 'I enjoy coding', 'Limited time offer'],
+    'label': ['ham', 'spam', 'ham', 'spam', 'ham', 'spam']
+}
+df = pd.DataFrame(data)
+
+# Step 3: Vectorization
+X = TfidfVectorizer().fit_transform(df['text'])
+y = df['label']
+
+# Step 4: Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+
+# Step 5: Model Training & Prediction
+model = MultinomialNB()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+# Step 6: Evaluation
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+
+
+
+
+#EX:06
+
+# Step 1: Import Libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+
+# and then replace 'your_local_file.csv' with the actual name of your file.
+df = pd.read_csv('/heart.csv')
+
+# Step 3: Feature Selection
+X = df.drop('target', axis=1)
+y = df['target']
+
+# Step 4: Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 5: Model Training
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+# Step 6: Prediction and Evaluation
+y_pred = model.predict(X_test)
+acc = accuracy_score(y_test, y_pred)
+cm = confusion_matrix(y_test, y_pred)
+
+print("Accuracy:", acc)
+print("Confusion Matrix:\n", cm)
+
+# Step 7: Visualization
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
+plt.title("Heart Disease Prediction - Confusion Matrix")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.show()
